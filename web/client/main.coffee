@@ -2,7 +2,7 @@
 helperDiv = document.createElement("DIV")
 strip = (html) ->
   helperDiv.innerHTML = html
-  helperDiv.textContent || tmp.innerText
+  helperDiv.textContent || helperDiv.innerText
 
 
 class LightSimulator extends Backbone.View
@@ -10,7 +10,7 @@ class LightSimulator extends Backbone.View
   className: "lightSimulator"
 
   constructor: ({@info}) ->
-    super
+    super()
     @$el = $ @el
 
     source  = $("#lightTemplate").html()
@@ -29,7 +29,7 @@ class LightSimulator extends Backbone.View
 class Log extends Backbone.View
 
   constructor: (@opts) ->
-    super
+    super()
     @$el = $ @el
     @messages = []
     @dirty = false

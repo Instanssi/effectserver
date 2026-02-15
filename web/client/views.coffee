@@ -6,7 +6,7 @@ views = NS "ES.views"
 class Log extends Backbone.View
 
   constructor: (@opts) ->
-    super
+    super()
 
     @messages = []
     @dirty = false
