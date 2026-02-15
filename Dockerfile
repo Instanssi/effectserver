@@ -1,4 +1,4 @@
-FROM node:24-alpine AS deps-prod
+FROM node:24-alpine AS deps-server
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev
@@ -11,7 +11,7 @@ RUN npm ci
 FROM node:24-alpine AS server
 WORKDIR /app
 ENV NODE_ENV=production
-COPY --from=deps-prod /app/node_modules ./node_modules
+COPY --from=deps-server /app/node_modules ./node_modules
 COPY --chown=node:node server.coffee ./
 COPY --chown=node:node config.cson ./
 COPY --chown=node:node lib ./lib
