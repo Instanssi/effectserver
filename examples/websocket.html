@@ -8,8 +8,9 @@
 <body>
 <script>
 const lightCount = 36;
-const host = "127.0.0.1";
-const port = "9910";
+const query = new URLSearchParams(window.location.search);
+const host = query.get("host") || "127.0.0.1";
+const port = query.get("port") || "9910";
 
 var socket = new WebSocket("ws://"+host+":"+port);
 var timeout = undefined;
@@ -83,7 +84,7 @@ socket.onopen = function (event) {
 
 <p>Ammutaan 10ms välein valoja WebSocketin yli effectserverille!</p>
 <p>Varoitus: Webbiselaimet saattavat tiputtaa websocket-yhteyksien lähetysmääriä mikäli paljon yhteyksiä auki, tai effectserver ja tämä sivu ovat samalla selaimella auki, tai tämä sivu ei ole aktiivisena välilehtenä.</p>
-<div id="content"/>
+<div id="content"></div>
 
 </body>
 </html>

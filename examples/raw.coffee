@@ -2,8 +2,10 @@
 
 dgram = require('dgram')
 client = dgram.createSocket("udp4")
+host = process.env.EFFECTSERVER_HOST or "127.0.0.1"
+port = Number(process.env.EFFECTSERVER_UDP_PORT or 9909)
 
-message = new Buffer [
+message = Buffer.from [
   1 # spec version
 
   , 1 # Type. 1 means light
@@ -29,7 +31,7 @@ message = new Buffer [
 ]
 
 
-client.send message, 0, message.length, 9909, "172.18.12.2", (err, bytes) ->
+client.send message, 0, message.length, port, host, (err, bytes) ->
   console.log "sent"
   console.log err, bytes
 

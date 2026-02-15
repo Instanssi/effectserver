@@ -3,13 +3,13 @@
 # Execute with Node.js and CoffeeScript
 ###
 
-
-
-tty = require('tty')
+readline = require('readline')
 dgram = require('dgram')
 
 process.stdin.resume()
-tty.setRawMode(true)
+readline.emitKeypressEvents(process.stdin)
+if process.stdin.isTTY
+  process.stdin.setRawMode(true)
 
 
 class RGB
@@ -34,7 +34,7 @@ class RGB
     @packet.push b
 
   send: ->
-    buf = new Buffer @packet
+    buf = Buffer.from @packet
     console.log buf
     @client.send buf, 0, buf.length, @port, @ip
     @reset()
@@ -71,7 +71,11 @@ mapping =
   n: 27
   m: 28
 
-rgb = new RGB "esa", "172.18.12.2", 9909
+rgb = new RGB(
+  process.env.TAG or "esa"
+  process.env.EFFECTSERVER_HOST or "127.0.0.1"
+  Number(process.env.EFFECTSERVER_UDP_PORT or 9909)
+)
 
 rgb.set 1, 255, 0, 0
 console.log rgb.packet

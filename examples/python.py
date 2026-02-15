@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Yksinkertainen UDP-paketti Instanssin valojen ohjailuun Pythonilla.
@@ -21,6 +21,7 @@ https://github.com/epeli/effectserver/blob/master/examples/instanssi.py
 
 
 import socket
+import os
 
 udp_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 
@@ -58,5 +59,8 @@ packet = bytearray([
 ])
 
 
-udp_socket.sendto(packet, ('172.18.12.2', 9909))
+host = os.environ.get("EFFECTSERVER_HOST", "127.0.0.1")
+port = int(os.environ.get("EFFECTSERVER_UDP_PORT", "9909"))
+
+udp_socket.sendto(packet, (host, port))
 

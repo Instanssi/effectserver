@@ -1,8 +1,9 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
 import socket
 import time
+import os
 
 
 class Instanssi(object):
@@ -52,7 +53,11 @@ class Instanssi(object):
 
 
 
-valot = Instanssi("instanssilainen", "172.18.12.2", 9909)
+host = os.environ.get("EFFECTSERVER_HOST", "127.0.0.1")
+port = int(os.environ.get("EFFECTSERVER_UDP_PORT", "9909"))
+nick = os.environ.get("TAG", "instanssilainen")
+
+valot = Instanssi(nick, host, port)
 
 
 # Sinistä kansalle. Aseta kaikki valot sinisiksi
@@ -78,6 +83,6 @@ while True:
     i += 1
     i = i % 36
 
-    print i
+    print(i)
 
 

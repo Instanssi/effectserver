@@ -35,7 +35,7 @@ class EffectPlayer
     @position = @program.length
     @udp = dgram.createSocket "udp4"
 
-    @buf = new Buffer [
+    @buf = Buffer.from [
       1 # spec version
       , 1 # Type. 1 means light
       , 0 # light id
@@ -54,7 +54,7 @@ class EffectPlayer
     @buf[4] = color.r
     @buf[5] = color.g
     @buf[6] = color.b
-    @udp.send @buf, 0, @buf.length, 9909, "172.18.12.2"
+    @udp.send @buf, 0, @buf.length, @port, @host
 
   loop: =>
 
@@ -87,8 +87,8 @@ if require.main is module
   #   recorder.pause 1000
 
   player = new EffectPlayer
-    host: "127.0.0.1"
-    port: 9909
+    host: process.env.EFFECTSERVER_HOST or "127.0.0.1"
+    port: Number(process.env.EFFECTSERVER_UDP_PORT or 9909)
     program: recorder.program
 
   player.loop()

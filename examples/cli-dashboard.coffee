@@ -7,10 +7,11 @@
 
 
 dgram = require('dgram')
-
-tty = require('tty')
+readline = require('readline')
 process.stdin.resume()
-tty.setRawMode(true)
+readline.emitKeypressEvents(process.stdin)
+if process.stdin.isTTY
+  process.stdin.setRawMode(true)
 
 
 randInt = (min, max) ->
@@ -46,7 +47,7 @@ class EffectClient
     @packet.push b
 
   send: ->
-    buf = new Buffer @packet
+    buf = Buffer.from @packet
     @client.send buf, 0, buf.length, @port, @ip
     @reset()
 
@@ -118,8 +119,8 @@ main = ->
     min: 0
     max: 35
     nick: process.env.TAG or "epe"
-    ip: process.argv[2] or "172.18.12.2"
-    port: 9909
+    ip: process.argv[2] or process.env.EFFECTSERVER_HOST or "127.0.0.1"
+    port: Number(process.argv[3] or process.env.EFFECTSERVER_UDP_PORT or 9909)
 
 
   player = new Player client

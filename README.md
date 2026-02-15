@@ -29,6 +29,10 @@ unconfigured.
 
     npm run dev
 
+## Client examples
+
+Light client examples and run instructions are in [examples/README.md](examples/README.md).
+
 ## Docker
 
 Build server image:
