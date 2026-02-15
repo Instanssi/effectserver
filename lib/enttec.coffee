@@ -1,4 +1,4 @@
-SerialPort = require "serialport"
+{SerialPort} = require "serialport"
 
 addressToDip = (address) ->
   dip = address.toString(2).split("").reverse().join("")
@@ -15,7 +15,7 @@ class RGBLight
   host: "enttec"
 
   constructor: ({@name, @address}) ->
-    @_buffer = new Buffer 5
+    @_buffer = Buffer.alloc 5
 
 
   set: (r, g, b) ->
@@ -60,17 +60,18 @@ class Enttec
   type: "enttec"
 
   # Write magical dmx headers on class creation
-  _dmxHeaders:  new Buffer [0x7e, 6, 0, 2]
+  _dmxHeaders:  Buffer.from [0x7e, 6, 0, 2]
 
 
   constructor: (opts) ->
     # buffer for header + 512-byte payload + terminator
-    @_buffer = new Buffer 517
+    @_buffer = Buffer.alloc 517
     @reset()
     @devices = []
     if opts.path
-      @serial = new SerialPort opts.path,
-        baudrate: 57600
+      @serial = new SerialPort
+        path: opts.path
+        baudRate: 57600
 
 
   add: (device) ->
@@ -91,9 +92,7 @@ class Enttec
 
 
   reset: ->
-    # Format buffer with zeros
-    for v, k in @_buffer
-      @_buffer.write "\0", k
+    @_buffer.fill 0
 
 
   writeAll: ->
@@ -102,7 +101,7 @@ class Enttec
 
   write: (device) ->
     # Skip headers
-    dmxPosition = device.address + @_dmxHeaders.length
+    dmxPosition = parseInt(device.address, 10) + @_dmxHeaders.length
 
     device.toBuffer().copy @_buffer, dmxPosition, 0
 

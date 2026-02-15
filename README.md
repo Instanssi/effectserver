@@ -4,12 +4,16 @@ UDP and WebSocket packet abstraction for multiple DMX controllers.
 
 ## Installing
 
-First, get Node.js and npm. On Debian and related distros you most likely
-want the `nodejs-legacy` and `npm` packages.
+Use Node.js 24 LTS and npm.
+
+With nvm:
+
+    nvm install 24
+    nvm use 24
 
 Fetch the server's dependencies using npm.
 
-	npm install
+    npm ci
 
 ## Configuring
 
@@ -20,4 +24,8 @@ unconfigured.
 ## Running
 
     npm start
+
+## Development
+
+    npm run dev
 

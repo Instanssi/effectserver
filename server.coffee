@@ -41,7 +41,7 @@ onConfigRead = (error, config) ->
       cmds = packetParse packet
     catch e
       # TODO: catch only parse errors
-      websocket.sockets.volatile.emit "parseError",
+      websocket.volatile.emit "parseError",
         error: e.message
         address: rinfo.address
 
@@ -76,7 +76,7 @@ onConfigRead = (error, config) ->
 
     # No debug when firewall is on
     if not firewall?
-      websocket.sockets.volatile.emit "cmds", results
+      websocket.volatile.emit "cmds", results
 
   wsserver = new ws.Server { port: config.servers.webSocketPort, host: config.servers.webSocketHost }
 
@@ -85,7 +85,7 @@ onConfigRead = (error, config) ->
 
   wsserver.on 'connection', (socket, req) ->
     socket.on 'message', (packet) ->
-      processPacket packet, { address: req.connection.remoteAddress }
+      processPacket packet, { address: req.socket.remoteAddress }
 
   udpserver.on "message", (packet, rinfo) ->
     processPacket packet, rinfo
