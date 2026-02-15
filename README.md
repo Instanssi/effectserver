@@ -29,3 +29,18 @@ unconfigured.
 
     npm run dev
 
+## Docker
+
+Build server image:
+
+    docker build --target server -t effectserver:server .
+
+Run server container:
+
+    docker run --rm --read-only --security-opt no-new-privileges --cap-drop ALL -p 8080:8080 -p 9910:9910 -p 9909:9909/udp effectserver:server
+
+Build and run test target:
+
+    docker build --target test -t effectserver:test .
+    docker run --rm effectserver:test
+
